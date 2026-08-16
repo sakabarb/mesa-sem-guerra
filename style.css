@@ -68,6 +68,7 @@ a:hover{color:var(--terracota)}
   text-wrap:balance;
 }
 .h2--claro{color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.38)}
+.h2--centro{text-align:center}
 
 h3{font-size:20px;line-height:1.32}
 

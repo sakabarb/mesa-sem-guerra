@@ -15,12 +15,16 @@ grep -rn "\[COLAR_\|\[NOME_EMPRESA\]" --include="*.html" --include="*.js" .
 
 | Placeholder | Onde está | O que é |
 |---|---|---|
-| `[COLAR_URL_HOTMART]` | `script.js` (linha 11) | URL do checkout da Hotmart. Sem ela os CTAs ficam inertes de propósito. |
-| `[COLAR_PIXEL_ID]` | `script.js` (linha 12) | ID do Pixel da Meta. Sem ele o pixel não carrega. |
+| `[COLAR_URL_HOTMART]` | `script.js` (linha 9) | URL do checkout da Hotmart. Sem ela os CTAs ficam inertes de propósito. |
+| `[COLAR_PIXEL_ID]` | `script.js` (linha 10) | ID do Pixel da Meta. Sem ele o pixel não carrega. |
 | `[COLAR_DOMINIO]` | `index.html` (meta tags Open Graph, Twitter e canonical) | Domínio final com `https://` e **sem barra no fim**. Ex.: `https://mesasemguerra.com.br` |
-| `[NOME_EMPRESA]` | `index.html` (rodapé), `privacidade.html`, `termos.html` | Razão social ou nome empresarial. |
-| `[COLAR_CNPJ]` | `index.html` (rodapé), `privacidade.html`, `termos.html` | CNPJ do vendedor. |
-| `[COLAR_EMAIL]` | `index.html` (rodapé), `privacidade.html`, `termos.html` | E-mail de contato e de exercício de direitos (LGPD). |
+| `[NOME_EMPRESA]` | `privacidade.html`, `termos.html` | Razão social ou nome empresarial. |
+| `[COLAR_CNPJ]` | `privacidade.html`, `termos.html` | CNPJ do vendedor. |
+| `[COLAR_EMAIL]` | `privacidade.html`, `termos.html` | E-mail de contato e de exercício de direitos (LGPD). |
+
+> As linhas 17, 18 e 65 do `script.js` também contêm `[COLAR_URL_HOTMART]` / `[COLAR_PIXEL_ID]`, mas são as **guardas** que impedem a página de quebrar antes do preenchimento. Não substitua essas — só as linhas 9 e 10.
+>
+> Razão social, CNPJ e e-mail **não aparecem mais no rodapé** da página de vendas (ficaram comentados no `index.html`). Continuam nas páginas legais, onde o canal de contato é exigido pela LGPD.
 
 ---
 
