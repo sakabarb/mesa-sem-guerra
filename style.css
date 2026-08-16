@@ -1,0 +1,598 @@
+/* ============================================================
+   Mesa Sem Guerra™ — landing page
+   O CSS crítico do hero está inline no <head> do index.html.
+   Este arquivo cobre tudo abaixo da primeira dobra.
+   ============================================================ */
+
+/* ---------- Tokens ---------- */
+:root{
+  --off-white:#FAF7F2;
+  --terracota:#C05A3E;
+  --terracota-dark:#9E4530;
+  --oliva:#7A8B5C;
+  --mostarda:#D9A441;
+  --texto:#2E2A26;
+  --texto-suave:#5C554D;
+  --borda:#E5DDD3;
+
+  --max:720px;
+  --sec-y:64px;          /* espaçamento vertical mobile */
+  --gap:22px;
+  --sticky-h:64px;
+}
+
+/* ---------- Base ---------- */
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--off-white);
+  color:var(--texto);
+  font-family:"Poppins",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-size:18px;
+  line-height:1.65;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;height:auto;display:block}
+figure{margin:0}
+h1,h2,h3{margin:0;font-weight:800;line-height:1.2;letter-spacing:-.02em}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+strong{font-weight:600}
+
+a{color:var(--terracota-dark);text-decoration:underline;text-underline-offset:3px}
+a:hover{color:var(--terracota)}
+
+:focus-visible{outline:3px solid var(--mostarda);outline-offset:3px;border-radius:4px}
+
+::selection{background:var(--mostarda);color:var(--texto)}
+
+/* ---------- Layout ---------- */
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 var(--gap)}
+.wrap--narrow{max-width:calc(var(--max) + var(--gap) * 2)}
+.tac{text-align:center}
+
+.sec{padding:var(--sec-y) 0}
+.sec--white{background:#fff}
+.sec--off{background:var(--off-white)}
+.sec--pos-overlay{padding-top:48px}
+
+/* Empilha o ritmo vertical interno das seções */
+.sec > .wrap > * + *{margin-top:28px}
+
+/* ---------- Tipografia de bloco ---------- */
+.h2{
+  font-size:clamp(26px,5.6vw,38px);
+  line-height:1.22;
+  text-wrap:balance;
+}
+.h2--claro{color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.38)}
+
+h3{font-size:20px;line-height:1.32}
+
+.intro{color:var(--texto-suave)}
+
+.formato{
+  font-size:15px;
+  font-weight:600;
+  color:var(--texto-suave);
+  letter-spacing:.01em;
+}
+
+.nota{font-size:15px;color:var(--texto-suave)}
+
+/* Fecho em destaque de seção */
+.destaque{
+  padding:24px 26px;
+  border-left:4px solid var(--terracota);
+  border-radius:0 10px 10px 0;
+  background:rgba(192,90,62,.07);
+  font-size:19px;
+  font-weight:600;
+  line-height:1.55;
+}
+
+/* ---------- Figuras ---------- */
+.fig img{border-radius:14px}
+.fig--square{max-width:420px;margin-left:auto;margin-right:auto}
+
+.logo-produto{width:100%;max-width:260px;margin:0 auto 24px}
+.selo{width:100%;max-width:180px;margin:0 auto 24px}
+
+/* ---------- Listas com marcador ---------- */
+.lista-check li{
+  position:relative;
+  padding-left:34px;
+  margin-top:16px;
+}
+.lista-check li:first-child{margin-top:0}
+.lista-check li::before{
+  content:"";
+  position:absolute;
+  left:4px;
+  top:.62em;
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:var(--terracota);
+}
+/* Checklist da oferta: marcador em "✓", não em bolinha */
+.lista-check--oliva li{font-weight:600}
+.lista-check--oliva li::before{
+  content:"✓";
+  left:0;
+  top:0;
+  width:auto;
+  height:auto;
+  border-radius:0;
+  background:none;
+  color:var(--oliva);
+  font-size:19px;
+  font-weight:800;
+  line-height:1.65;
+}
+
+/* ---------- Cards (seção 4) ---------- */
+.cards{display:grid;gap:18px}
+.card{
+  padding:26px 24px;
+  border:1px solid var(--borda);
+  border-radius:12px;
+  background:#fff;
+}
+.sec--white .card{background:var(--off-white)}
+.card h3{margin-bottom:10px;color:var(--terracota-dark)}
+.card p{font-size:17px}
+
+/* ---------- Seções com texto sobre imagem ---------- */
+.overlay-sec--texto{
+  display:flex;
+  align-items:flex-start;
+  min-height:min(660px,84svh);
+  padding:var(--sec-y) 0 calc(var(--sec-y) + 40px);
+  color:#fff;
+}
+.overlay-sec__inner{max-width:var(--max)}
+.overlay-sec__inner > * + *{margin-top:18px}
+.overlay-sec__inner p{
+  color:#F2EBE4;
+  text-shadow:0 1px 14px rgba(0,0,0,.5);
+}
+.overlay-sec__punch{
+  font-size:26px;
+  font-weight:800;
+  letter-spacing:-.02em;
+  color:#fff !important;
+}
+.overlay-sec--final{padding-bottom:calc(var(--sec-y) + 24px)}
+
+/* ---------- Timeline das 3 fases ---------- */
+.fases{position:relative}
+.fase{position:relative;display:flex;gap:18px;padding-bottom:34px}
+.fase:last-child{padding-bottom:0}
+/* linha vertical ligando os números */
+.fase:not(:last-child)::before{
+  content:"";
+  position:absolute;
+  left:22px;
+  top:52px;
+  bottom:6px;
+  width:2px;
+  background:var(--borda);
+}
+.fase__num{
+  flex:0 0 auto;
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:var(--terracota);
+  color:#fff;
+  font-size:19px;
+  font-weight:800;
+  line-height:1;
+}
+.fase__body h3{
+  margin-bottom:8px;
+  padding-top:8px;
+  text-transform:uppercase;
+  letter-spacing:.01em;
+  font-size:19px;
+}
+.fase__prazo{
+  display:block;
+  font-size:15px;
+  font-weight:400;
+  text-transform:none;
+  letter-spacing:0;
+  color:var(--texto-suave);
+}
+.fase__body p{font-size:17px}
+
+/* ---------- Módulos ---------- */
+.modulos{display:grid;gap:14px}
+.modulo{
+  display:flex;
+  gap:16px;
+  padding:22px 22px;
+  border:1px solid var(--borda);
+  border-radius:12px;
+  background:var(--off-white);
+}
+.modulo__num{
+  flex:0 0 auto;
+  font-size:19px;
+  font-weight:800;
+  line-height:1.5;
+  color:var(--terracota);
+  font-variant-numeric:tabular-nums;
+}
+.modulo h3{margin-bottom:6px;font-size:19px}
+.modulo p{font-size:17px;color:var(--texto-suave)}
+
+.modulo--destaque{
+  border:2px solid var(--oliva);
+  background:rgba(122,139,92,.09);
+}
+.modulo--destaque .modulo__num{color:var(--oliva)}
+.modulo--destaque p{color:var(--texto)}
+
+/* ---------- Bônus ---------- */
+.bonus{display:grid;gap:20px}
+.bonus__item{
+  border:1px solid var(--borda);
+  border-radius:14px;
+  background:#fff;
+  overflow:hidden;
+}
+.bonus__item img{width:100%;height:auto}
+.bonus__txt{padding:22px}
+.bonus__txt h3{margin-bottom:8px;font-size:20px}
+.bonus__txt p{font-size:17px;color:var(--texto-suave)}
+.bonus__tag{
+  display:block;
+  margin-bottom:4px;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:var(--mostarda);
+}
+
+/* ---------- Bloco de preço ---------- */
+.preco{
+  margin-top:34px;
+  padding:32px 24px;
+  border:1px solid var(--borda);
+  border-radius:16px;
+  background:var(--off-white);
+  text-align:center;
+}
+.sec--off .preco{background:#fff}
+.preco__de{
+  font-size:17px;
+  color:var(--texto-suave);
+  text-decoration:line-through;
+}
+.preco__por{
+  margin-top:2px;
+  font-size:clamp(42px,11vw,58px);
+  font-weight:800;
+  line-height:1.1;
+  letter-spacing:-.03em;
+  color:var(--terracota);
+}
+.preco__parc{
+  margin-top:2px;
+  font-size:17px;
+  color:var(--texto-suave);
+}
+.preco .btn{margin-top:24px}
+
+.preco--claro{
+  border-color:rgba(255,255,255,.22);
+  background:rgba(20,17,15,.55);
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+}
+.preco--claro .preco__de,
+.preco--claro .preco__parc{color:#E4DAD1;text-shadow:none}
+.preco--claro .preco__por{color:#fff}
+.preco--claro .btn__micro{color:#E4DAD1}
+
+/* ---------- Botão ---------- */
+.btn{
+  display:block;
+  width:100%;
+  padding:20px 24px;
+  border:0;
+  border-radius:8px;
+  background:var(--terracota);
+  color:#fff;
+  font-family:inherit;
+  font-size:17px;
+  font-weight:800;
+  line-height:1.25;
+  letter-spacing:.01em;
+  text-transform:uppercase;
+  text-align:center;
+  text-decoration:none;
+  cursor:pointer;
+  box-shadow:0 6px 20px rgba(158,69,48,.30);
+  transition:background-color .18s ease, transform .18s ease;
+}
+.btn:hover{background:var(--terracota-dark);color:#fff;transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+
+.btn__micro{
+  display:block;
+  margin-top:12px;
+  font-size:14px;
+  font-weight:400;
+  line-height:1.5;
+  letter-spacing:0;
+  text-transform:none;
+  text-align:center;
+  color:var(--texto-suave);
+}
+
+/* ---------- Para quem é ---------- */
+.quem{display:grid;gap:20px}
+.quem__col{
+  padding:26px 24px;
+  border-radius:14px;
+  border:1px solid var(--borda);
+  background:#fff;
+}
+.quem__col h3{margin-bottom:16px;font-size:20px}
+.quem__col li{
+  position:relative;
+  padding-left:32px;
+  margin-top:14px;
+  font-size:17px;
+}
+.quem__col li:first-child{margin-top:0}
+.quem__col li::before{
+  position:absolute;
+  left:0;
+  top:0;
+  font-weight:800;
+  font-size:19px;
+  line-height:1.6;
+}
+.quem__col--sim{border-color:rgba(122,139,92,.5)}
+.quem__col--sim h3{color:var(--oliva)}
+.quem__col--sim li::before{content:"✓";color:var(--oliva)}
+.quem__col--nao h3{color:var(--terracota-dark)}
+.quem__col--nao li::before{content:"✕";color:var(--terracota)}
+
+/* ---------- Embasamento ---------- */
+.refs li{
+  padding:20px 22px;
+  margin-top:14px;
+  border-left:3px solid var(--oliva);
+  border-radius:0 10px 10px 0;
+  background:var(--off-white);
+  font-size:17px;
+}
+.refs li:first-child{margin-top:0}
+.refs strong{display:block;font-weight:600;color:var(--texto)}
+
+/* ---------- FAQ (acordeão nativo, fechado por padrão) ---------- */
+.faq{border-top:1px solid var(--borda)}
+.faq__item{border-bottom:1px solid var(--borda)}
+.faq__item summary{
+  position:relative;
+  display:block;          /* remove o marcador nativo */
+  padding:22px 44px 22px 0;
+  font-size:18px;
+  font-weight:600;
+  line-height:1.45;
+  cursor:pointer;
+  list-style:none;
+}
+.faq__item summary::-webkit-details-marker{display:none}
+.faq__item summary::after{
+  content:"";
+  position:absolute;
+  right:8px;
+  top:31px;
+  width:11px;
+  height:11px;
+  border-right:2.5px solid var(--terracota);
+  border-bottom:2.5px solid var(--terracota);
+  transform:rotate(45deg);
+  transform-origin:center;
+  transition:transform .2s ease;
+}
+.faq__item[open] summary::after{transform:rotate(-135deg)}
+.faq__item summary:hover{color:var(--terracota-dark)}
+.faq__body{padding:0 0 24px}
+.faq__body p{font-size:17px;color:var(--texto-suave)}
+
+/* ---------- Barra fixa (mobile) ---------- */
+.sticky{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:60;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  max-height:var(--sticky-h);
+  padding:10px 16px;
+  padding-bottom:max(10px, env(safe-area-inset-bottom));
+  background:var(--terracota);
+  color:#fff;
+  box-shadow:0 -4px 18px rgba(0,0,0,.18);
+  transform:translateY(110%);
+  transition:transform .25s ease;
+}
+.sticky[hidden]{display:none}
+.sticky.is-visivel{transform:translateY(0)}
+.sticky__txt{
+  font-size:15px;
+  line-height:1.25;
+  color:#fff;
+}
+.sticky__txt strong{font-weight:800}
+.sticky__btn{
+  flex:0 0 auto;
+  padding:12px 24px;
+  border-radius:8px;
+  background:#fff;
+  color:var(--terracota-dark);
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:.02em;
+  text-transform:uppercase;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.sticky__btn:hover{background:#FFF4EC;color:var(--terracota-dark)}
+
+/* espaço para a barra não cobrir o fim do rodapé */
+body.tem-sticky{padding-bottom:var(--sticky-h)}
+
+/* ---------- Rodapé ---------- */
+.rodape{
+  padding:56px 0 48px;
+  border-top:1px solid var(--borda);
+  background:var(--off-white);
+}
+.rodape__logo{width:60px;height:60px;margin:0 auto 20px;border-radius:8px}
+.rodape__marca{font-size:16px;font-weight:600}
+.rodape__dado{margin-top:6px;font-size:15px;color:var(--texto-suave)}
+.rodape__links{margin-top:20px;font-size:15px}
+.rodape__links a{margin:0 6px}
+.rodape__aviso{
+  max-width:640px;
+  margin:24px auto 0;
+  font-size:13px;
+  line-height:1.55;
+  color:#8A8279;
+}
+
+/* ============================================================
+   DESKTOP
+   ============================================================ */
+@media (min-width:769px){
+  :root{--sec-y:96px;--gap:32px}
+
+  body{font-size:19px}
+
+  .sec--pos-overlay{padding-top:72px}
+  .sec > .wrap > * + *{margin-top:34px}
+
+  h3{font-size:21px}
+  .destaque{padding:28px 32px;font-size:21px}
+
+  .fig--square{max-width:420px}
+
+  /* Texto sobre imagem: gradiente da esquerda, texto até 52% */
+  .overlay-sec--texto{
+    align-items:center;
+    min-height:min(680px,78svh);
+    padding:var(--sec-y) 0;
+  }
+  .overlay-sec__inner{max-width:52%}
+  .overlay-sec__inner > * + *{margin-top:20px}
+  .overlay-sec__punch{font-size:30px}
+  .overlay-sec--final .overlay-sec__inner{max-width:min(52%,560px)}
+  .overlay-sec--final .preco{margin-top:28px}
+  .overlay-sec--final .btn{display:block;width:100%}
+
+  /* Cards empilhados também no desktop.
+     Em 3 colunas dentro dos 720px de conteúdo cada card fica com ~226px
+     e o texto quebra a cada 3 palavras. Largura cheia lê muito melhor. */
+  .cards{gap:18px}
+  .card{padding:30px 32px}
+  .card p{font-size:18px}
+
+  /* Fases */
+  .fase{gap:22px;padding-bottom:40px}
+  .fase:not(:last-child)::before{left:25px;top:58px}
+  .fase__num{width:50px;height:50px;font-size:21px}
+  .fase__body h3{font-size:21px}
+  .fase__prazo{display:inline;font-size:17px;margin-left:4px}
+
+  /* Módulos */
+  .modulos{gap:16px}
+  .modulo{padding:26px 26px}
+
+  /* Bônus: imagem à esquerda */
+  .bonus{gap:22px}
+  .bonus__item{display:grid;grid-template-columns:230px 1fr;align-items:center}
+  .bonus__item img{height:100%;object-fit:cover}
+  .bonus__txt{padding:26px 30px}
+
+  /* Preço */
+  .preco{padding:40px 36px}
+  .preco .btn{max-width:520px;margin-left:auto;margin-right:auto}
+
+  /* Para quem é: duas colunas */
+  .quem{grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+  .quem__col{padding:30px 28px}
+
+  .refs li{padding:22px 26px}
+
+  .faq__item summary{padding:26px 48px 26px 0;font-size:19px}
+  .faq__item summary::after{top:35px}
+  .faq__body{padding-bottom:28px}
+
+  /* A barra fixa é só mobile */
+  .sticky{display:none !important}
+  body.tem-sticky{padding-bottom:0}
+
+  .rodape{padding:72px 0 56px}
+}
+
+/* ============================================================
+   PÁGINAS DE APOIO (privacidade / termos)
+   ============================================================ */
+.doc{padding:48px 0 72px;background:#fff}
+.doc h1{font-size:clamp(28px,6vw,40px);margin-bottom:8px}
+.doc .doc__data{font-size:15px;color:var(--texto-suave);margin-bottom:36px}
+.doc h2{font-size:clamp(21px,4vw,26px);margin:40px 0 12px}
+.doc p{margin-top:14px}
+.doc ul{margin-top:14px}
+.doc li{
+  position:relative;
+  padding-left:26px;
+  margin-top:10px;
+  font-size:17px;
+}
+.doc li::before{
+  content:"";
+  position:absolute;
+  left:4px;
+  top:.7em;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--terracota);
+}
+.doc__voltar{
+  display:inline-block;
+  margin-bottom:32px;
+  font-size:15px;
+  font-weight:600;
+  text-decoration:none;
+}
+.doc__voltar:hover{text-decoration:underline}
+
+/* ============================================================
+   ACESSIBILIDADE
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+}

@@ -1,0 +1,9 @@
+node_modules
+.vercel
+.DS_Store
+
+# Sistema / editor
+Thumbs.db
+*.log
+.idea/
+.vscode/
